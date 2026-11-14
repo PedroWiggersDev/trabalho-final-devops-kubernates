@@ -1,0 +1,17 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.dto,NoteRequest,6,0,0,0,2,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.dto,OcrRequest,12,0,0,0,5,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.dto,OcrResponse,3,0,0,0,1,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.model,Document,11,0,0,0,4,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.model,Category,8,0,0,0,2,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.service,DocumentService,161,0,14,0,48,0,16,0,9,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.service,CategoryService,27,0,4,0,8,0,5,0,3,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.messaging,OcrResponseConsumer,42,0,0,0,12,0,3,0,3,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,DocumentResource.ScannedDocumentRequest,3,0,0,0,1,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,VersionResource,6,0,0,0,2,0,2,0,2,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,CategoryResource.CategoryRequest,3,0,0,0,1,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,DocumentResource,96,0,4,0,21,0,8,0,6,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,AuthResource,50,0,6,0,12,0,5,0,2,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,DocumentResource.ManualDocumentRequest,3,0,0,0,1,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,AuthResource.LoginRequest,3,0,0,0,1,0,1,0,1,0
+ServicoDiretoTest (QuarkusTest),br.com.scriptum.resource,CategoryResource,29,0,0,0,6,0,3,0,3,0

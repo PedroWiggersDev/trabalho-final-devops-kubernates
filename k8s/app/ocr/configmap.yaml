@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ocr-config
+data:
+  APP_ENV: staging
+  QUARKUS_HTTP_HOST: 0.0.0.0
+  QUARKUS_HTTP_PORT: "8080"
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_VIRTUAL_HOST: /
+  RABBITMQ_SSL_ENABLED: "false"

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DocumentService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">note-manager</a> &gt; <a href="index.source.html" class="el_package">br.com.scriptum.service</a> &gt; <span class="el_source">DocumentService.java</span></div><h1>DocumentService.java</h1><pre class="source lang-java linenums">package br.com.scriptum.service;
+
+import br.com.scriptum.dto.OcrRequest;
+import br.com.scriptum.model.Document;
+import br.com.scriptum.model.Category;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import org.eclipse.microprofile.reactive.messaging.Channel;
+import org.eclipse.microprofile.reactive.messaging.Emitter;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+@ApplicationScoped
+<span class="fc" id="L16">public class DocumentService {</span>
+
+    @Inject
+    @Channel(&quot;ocr-processing&quot;)
+    Emitter&lt;OcrRequest&gt; ocrEmitter;
+
+    private void validateSize(List&lt;String&gt; paragraphs) {
+<span class="pc bpc" id="L23" title="2 of 4 branches missed.">        if (paragraphs == null || paragraphs.isEmpty()) return;</span>
+        
+<span class="fc" id="L25">        long sizeInBytes = paragraphs.stream()</span>
+<span class="fc" id="L26">                .mapToLong(p -&gt; p.getBytes(StandardCharsets.UTF_8).length)</span>
+<span class="fc" id="L27">                .sum();</span>
+                
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">        if (sizeInBytes &gt; 2 * 1024 * 1024) {</span>
+<span class="fc" id="L30">            throw new IllegalArgumentException(&quot;The document text exceeds the 2MB limit.&quot;);</span>
+        }
+<span class="nc" id="L32">    }</span>
+
+    @Transactional
+    public List&lt;Document&gt; findByCategoryId(Long categoryId) {
+<span class="nc" id="L36">        return Document.find(&quot;category.id&quot;, categoryId).list();</span>
+    }
+
+    @Transactional
+    public Document createManualDocument(String title, List&lt;String&gt; paragraphs, Long categoryId) {
+<span class="nc" id="L41">        validateSize(paragraphs);</span>
+
+<span class="nc" id="L43">        Category category = Category.findById(categoryId);</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (category == null) {</span>
+<span class="nc" id="L45">            throw new IllegalArgumentException(&quot;Categoria não encontrada.&quot;);</span>
+        }
+
+<span class="nc" id="L48">        Document doc = new Document();</span>
+<span class="nc" id="L49">        doc.title = title;</span>
+<span class="nc" id="L50">        doc.content = paragraphs;</span>
+<span class="nc" id="L51">        doc.status = &quot;MANUALLY_TYPED&quot;;</span>
+<span class="nc" id="L52">        doc.category = category;</span>
+<span class="nc" id="L53">        doc.persist();</span>
+
+        
+<span class="nc" id="L56">        return doc;</span>
+    }
+
+    public Document findById(Long id) {
+<span class="nc" id="L60">        return Document.findById(id);</span>
+    }
+
+    @Transactional
+    public Document createScannedDocument(Long categoryId, String title, String language, String imageBase64) {
+<span class="nc" id="L65">        Category category = Category.findById(categoryId);</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (category == null) {</span>
+<span class="nc" id="L67">            throw new IllegalArgumentException(&quot;Categoria não encontrada.&quot;);</span>
+        }
+
+<span class="nc" id="L70">        Document doc = new Document();</span>
+<span class="nc" id="L71">        doc.title = title;</span>
+<span class="nc" id="L72">        doc.status = &quot;PROCESSING_OCR&quot;; </span>
+<span class="nc" id="L73">        doc.category = category; </span>
+<span class="nc" id="L74">        doc.persist(); </span>
+        
+<span class="nc" id="L76">        OcrRequest ocrRequest = new OcrRequest(doc.id, language, imageBase64);</span>
+        
+<span class="nc" id="L78">        ocrEmitter.send(ocrRequest); </span>
+        
+<span class="nc" id="L80">        return doc;</span>
+    }
+
+    @Transactional
+    public void processOcrReturn(Long id, List&lt;String&gt; paragraphs, Double reliability) {
+<span class="nc" id="L85">        Document doc = Document.findById(id);</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        if (doc != null) {</span>
+            try {
+<span class="nc" id="L88">                validateSize(paragraphs);</span>
+<span class="nc" id="L89">                doc.content = paragraphs;</span>
+<span class="nc" id="L90">                doc.reliability = reliability;</span>
+<span class="nc" id="L91">                doc.status = &quot;SCANNED&quot;;</span>
+<span class="nc" id="L92">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L93">                doc.status = &quot;SIZE_LIMIT_ERROR&quot;;</span>
+<span class="nc" id="L94">            }</span>
+        }
+<span class="nc" id="L96">    }</span>
+
+    @Transactional
+    public Document editDocument(Long id, List&lt;String&gt; newParagraphs) {
+<span class="nc" id="L100">        Document doc = Document.findById(id);</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        if (doc != null) {</span>
+<span class="nc" id="L102">            validateSize(newParagraphs);</span>
+<span class="nc" id="L103">            doc.content = newParagraphs;</span>
+<span class="nc" id="L104">            doc.status = &quot;MANUALLY_TYPED&quot;;</span>
+        }
+<span class="nc" id="L106">        return doc;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

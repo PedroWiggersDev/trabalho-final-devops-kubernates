@@ -1,0 +1,17 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+note-manager,br.com.scriptum.dto,NoteRequest,6,0,0,0,2,0,1,0,1,0
+note-manager,br.com.scriptum.dto,OcrRequest,0,12,0,0,0,5,0,1,0,1
+note-manager,br.com.scriptum.dto,OcrResponse,0,3,0,0,0,1,0,1,0,1
+note-manager,br.com.scriptum.model,Document,0,11,0,0,0,4,0,1,0,1
+note-manager,br.com.scriptum.model,Category,0,8,0,0,0,2,0,1,0,1
+note-manager,br.com.scriptum.service,DocumentService,132,29,11,3,41,7,13,3,6,3
+note-manager,br.com.scriptum.service,CategoryService,27,0,4,0,8,0,5,0,3,0
+note-manager,br.com.scriptum.messaging,OcrResponseConsumer,42,0,0,0,12,0,3,0,3,0
+note-manager,br.com.scriptum.resource,DocumentResource.ScannedDocumentRequest,0,3,0,0,0,1,0,1,0,1
+note-manager,br.com.scriptum.resource,VersionResource,6,0,0,0,2,0,2,0,2,0
+note-manager,br.com.scriptum.resource,CategoryResource.CategoryRequest,0,3,0,0,0,1,0,1,0,1
+note-manager,br.com.scriptum.resource,DocumentResource,96,0,4,0,21,0,8,0,6,0
+note-manager,br.com.scriptum.resource,AuthResource,50,0,6,0,12,0,5,0,2,0
+note-manager,br.com.scriptum.resource,DocumentResource.ManualDocumentRequest,0,3,0,0,0,1,0,1,0,1
+note-manager,br.com.scriptum.resource,AuthResource.LoginRequest,3,0,0,0,1,0,1,0,1,0
+note-manager,br.com.scriptum.resource,CategoryResource,29,0,0,0,6,0,3,0,3,0

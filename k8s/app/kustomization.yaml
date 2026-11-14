@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: scriptum-staging
+resources:
+  - secrets.yaml
+  - postgres
+  - rabbitmq
+  - auth
+  - note-manager
+  - ocr
+  - kong
+  - ingress.yaml

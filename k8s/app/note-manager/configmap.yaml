@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: note-manager-config
+data:
+  QUARKUS_HTTP_HOST: 0.0.0.0
+  QUARKUS_HTTP_PORT: "8081"
+  APP_ENV: staging
+  JWT_ISSUER: scriptum-issuer
+  QUARKUS_HIBERNATE_ORM_DATABASE_GENERATION: update
+  POSTGRES_DB: notes
+  QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/notes
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_VHOST: /
+  RABBITMQ_SSL: "false"

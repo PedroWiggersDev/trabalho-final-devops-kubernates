@@ -1,0 +1,12 @@
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/dto/NoteRequest.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/dto/OcrRequest.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/dto/OcrResponse.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/messaging/OcrResponseConsumer.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/model/Category.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/model/Document.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/resource/AuthResource.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/resource/CategoryResource.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/resource/DocumentResource.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/resource/VersionResource.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/service/CategoryService.java
+/Users/pedrowiggers/trabalho-final-devops-kubernates/scriptum-note-manager-main/src/main/java/br/com/scriptum/service/DocumentService.java
