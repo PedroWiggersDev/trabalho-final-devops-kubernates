@@ -1,4 +1,4 @@
-package br.com.scriptum.resource;
+package br.com.scriptum;
 
 import io.smallrye.jwt.build.Jwt;
 import jakarta.ws.rs.Consumes;

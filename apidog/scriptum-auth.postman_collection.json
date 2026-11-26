@@ -1,0 +1,268 @@
+{
+  "info": {
+    "_postman_id": "d90806b3-8408-49e1-9af7-d7de38584b9a",
+    "name": "Scriptum Auth - Minikube",
+    "description": "Coleção importável no Apidog como Postman Collection v2.1.\n\nPara requests diretas ao Auth, mantenha `authBaseUrl` em http://localhost:8082 e execute `kubectl port-forward -n scriptum-staging svc/auth 8082:8082`. O Auth escuta na porta 8082, não 8080.\n\nPara testar pelo Kong/Ingress, configure `gatewayBaseUrl` para http://scriptum.local e associe esse host ao IP do Minikube. Preencha `adminPassword` com `AUTH_ADMIN_PASSWORD` do Secret `scriptum-secrets`; não use `JWT_SECRET_KEY` como senha. Não salve credenciais reais nesta coleção.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth direto (port-forward)",
+      "item": [
+        {
+          "name": "Login - credenciais válidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"{{adminUsername}}\",\n  \"senha\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{authBaseUrl}}/auth/login",
+            "description": "Espera HTTP 200 e uma resposta JSON com token. O nome de usuário padrão no exemplo do projeto é `admin`; use `AUTH_ADMIN_PASSWORD` como senha, não `JWT_SECRET_KEY`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Resposta contém um token JWT\", function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.token).to.be.a(\"string\").and.not.empty;",
+                  "  pm.collectionVariables.set(\"authToken\", body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - credenciais inválidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"usuario-invalido\",\n  \"senha\": \"senha-invalida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{authBaseUrl}}/auth/login",
+            "description": "Espera HTTP 401 e o texto `Credenciais inválidas`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test(\"Mensagem de credenciais inválidas\", function () {",
+                  "  pm.expect(pm.response.text()).to.eql(\"Credenciais inválidas\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Versão da aplicação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authBaseUrl}}/version",
+            "description": "Retorna a versão configurada para a aplicação Auth."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Versão não está vazia\", function () {",
+                  "  pm.expect(pm.response.text().trim()).to.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health - readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authBaseUrl}}/q/health/ready"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Auth está pronto\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health - liveness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authBaseUrl}}/q/health/live"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Auth está ativo\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hello",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authBaseUrl}}/hello"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Resposta do serviço Quarkus\", function () {",
+                  "  pm.expect(pm.response.text()).to.include(\"Hello from Quarkus REST\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth via Kong/Ingress",
+      "item": [
+        {
+          "name": "Login via gateway",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"{{adminUsername}}\",\n  \"senha\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{gatewayBaseUrl}}/auth/login",
+            "description": "Espera HTTP 200. Requer o Ingress/Kong habilitado e `scriptum.local` resolvendo para o IP do Minikube."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Resposta contém um token JWT\", function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.token).to.be.a(\"string\").and.not.empty;",
+                  "  pm.collectionVariables.set(\"authToken\", body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "authBaseUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "gatewayBaseUrl",
+      "value": "http://scriptum.local",
+      "type": "string"
+    },
+    {
+      "key": "adminUsername",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "string",
+      "description": "Preencha localmente com o valor AUTH_ADMIN_PASSWORD do Secret scriptum-secrets; nunca use JWT_SECRET_KEY como senha."
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
